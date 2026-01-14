@@ -34,7 +34,7 @@ impl DfParams {
     pub fn from_bytes(tar_buf: &'static [u8]) -> Result<Self> {
         Self::from_targz(tar_buf)
     }
-    fn from_targz<R: Read>(f: R) -> Result<Self> {
+    pub fn from_targz<R: Read>(f: R) -> Result<Self> {
         let tar = GzDecoder::new(f);
         let mut archive = Archive::new(tar);
         let mut enc = Vec::new();
